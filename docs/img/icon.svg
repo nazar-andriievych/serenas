@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="72" height="72" role="img" aria-label="Serenas">
+  <!-- The app's adaptive icon (D63): the visible 72x72 centre of the 108x108 layers. -->
+  <defs><clipPath id="c"><rect x="18" y="18" width="72" height="72" rx="16"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="108" height="108" fill="#F3ECDF"/>
+    <path fill="#E8A33D" d="M-0.72,23.76a24.48,24.48 0 1,0 48.96,0a24.48,24.48 0 1,0 -48.96,0z"/>
+    <path fill="#B5523B" d="M61.2,71.28L66.96,71.28L108,90.2L108,103Z"/>
+    <path fill="#2B2622" d="M61.2,71.28L61.2,46.8A2.88,2.88 0 0,1 66.96,46.8L66.96,71.28Z"/>
+  </g>
+</svg>

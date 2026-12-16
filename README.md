@@ -1,3 +1,5 @@
+<img src="docs/img/icon.svg" width="88" alt="Значок Serenas">
+
 # Serenas
 
 **Скільки дня прожито без телефона.**
