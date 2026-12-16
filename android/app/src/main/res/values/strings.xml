@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Serenas</string>
+
+    <!-- Duration formats -->
+    <string name="duration_hm">%1$d год %2$02d хв</string>
+    <string name="duration_m">%1$d хв</string>
+    <string name="duration_s">%1$d с</string>
+
+    <!-- Today -->
+    <string name="today_title">Сьогодні прожито без телефона</string>
+    <string name="day_caption">прожито без телефона</string>
+    <string name="today_date">Сьогодні, %1$s</string>
+    <string name="week_last_week">%1$s минулого тижня</string>
+    <string name="axis_hours">%1$d год</string>
+    <string name="by_hour_title">По годинах</string>
+    <string name="legend_lived">Прожито</string>
+    <string name="block_mixed">Уривками</string>
+    <string name="block_mixed_split">телефон %1$s · без нього %2$s</string>
+    <string name="block_mixed_of">з них %1$s</string>
+    <string name="block_breaks">перерви %1$s</string>
+    <string name="block_glance">телефон %1$s</string>
+    <string name="open_timeline">Хронологія дня</string>
+    <string name="sleep_line">Сон: %1$s</string>
+    <string name="sleep_source_hc">з годинника</string>
+    <string name="sleep_source_estimate">оцінка за телефоном</string>
+    <string name="longest_line">Найдовший проміжок без телефона: %1$s</string>
+    <string name="phone_line">У телефоні: %1$s</string>
+    <string name="unknown_line">Немає даних: %1$s</string>
+
+    <!-- Categories -->
+    <string name="kind_sleep">Сон</string>
+    <string name="kind_phone">Телефон</string>
+    <string name="kind_call">Дзвінки</string>
+    <string name="kind_workout">Тренування</string>
+    <string name="kind_audio">Аудіо</string>
+    <string name="kind_just_lived">Без екрана</string>
+    <string name="kind_unknown">Немає даних</string>
+
+    <!-- Week, sleep, longest stretch -->
+    <string name="week_title">Цей тиждень</string>
+    <string name="week_caption">прожито без телефона</string>
+    <string-array name="weekdays_short">
+        <item>Пн</item>
+        <item>Вт</item>
+        <item>Ср</item>
+        <item>Чт</item>
+        <item>Пт</item>
+        <item>Сб</item>
+        <item>Нд</item>
+    </string-array>
+    <string name="sleep_title">Сон</string>
+    <string name="longest_title">Найдовше сьогодні</string>
+    <string name="longest_caption">без телефона поспіль</string>
+
+    <!-- Record and month (D21, D44) -->
+    <string name="record_title">Новий рекорд</string>
+    <string name="record_caption">найдовше без телефона поспіль, %1$s · попередній: %2$s</string>
+    <string name="month_caption">прожито без телефона за %1$d дн. · останні дні додадуться, коли уточняться</string>
+
+    <!-- Before and now (D19) -->
+    <string name="before_now_title">До і зараз</string>
+    <string name="before_value_caption">у середньому за день до застосунку · %1$d дн. історії</string>
+    <string name="before_now_waiting">Порівняння з’явиться після першого повного дня із застосунком.</string>
+    <string name="before_collecting">Історії поки мало: відправна точка добереться за перші дні.</string>
+    <string name="now_caption">у середньому за день зараз (останні %1$d дн.)</string>
+    <string name="diff_more">на %1$s більше, ніж до застосунку (%2$s)</string>
+    <string name="diff_less">на %1$s менше, ніж до застосунку (%2$s)</string>
+    <string name="diff_same">приблизно так само, як до застосунку (%1$s)</string>
+    <string name="before_filled">%1$d дн. відправної точки додано вже після встановлення</string>
+
+    <!-- Days and timeline -->
+    <string name="day_lived_label">Прожито без телефона</string>
+    <string name="breakdown_title">З чого складався день</string>
+    <string name="breakdown_title_today">З чого складається день</string>
+    <string name="phone_show">Показати час у телефоні</string>
+    <string name="phone_hide">Сховати час у телефоні</string>
+    <string name="day_strip_hint">Доба з 04:00 до 04:00; сон не входить у прожите</string>
+    <string name="days_title">Дні</string>
+    <string name="day_in_progress">триває</string>
+    <string name="day_final">остаточно</string>
+    <string name="day_refining">уточнюється</string>
+    <string name="timeline_title">Хронологія</string>
+    <string name="timeline_until">до %1$s</string>
+    <string name="timeline_ongoing">триває</string>
+    <string name="timeline_unavailable">Хронологія доступна лише за останні дні: Android зберігає події 9–10 днів.</string>
+    <string name="back">Назад</string>
+
+    <!-- First run (D93) -->
+    <string name="welcome_title">Скільки дня прожито без телефона</string>
+    <string name="welcome_idea">Не скільки часу забрав телефон, а скільки лишилося на все інше. Сон — окремо. Число з’явиться одразу: телефон уже пам’ятає останні дні.</string>
+    <string name="welcome_access_why">Зі статистики видно, коли екран увімкнений і розблокований. Назви застосунків не зберігаються, а доступу до інтернету в застосунку немає.</string>
+    <string name="welcome_grant">Надати доступ</string>
+    <string name="setup_usage">Доступ до статистики використання</string>
+    <string name="setup_usage_why">Щоб бачити, коли екран увімкнений і розблокований. Назви застосунків не зберігаються.</string>
+    <string name="setup_health">Сон і тренування з Health Connect</string>
+    <string name="setup_health_why">Щоб показати сон окремим рядком і підписати тренування. Без цього сон оцінюється за телефоном.</string>
+    <string name="setup_health_install_why">Щоб показати сон із годинника окремим рядком, потрібен застосунок Health Connect від Google. Без нього сон оцінюється за телефоном.</string>
+    <string name="setup_widget">Віджет на головний екран</string>
+    <string name="setup_widget_why">Сьогоднішнє число й тиждень видно, не відкриваючи застосунок. Інші види й розміри — у списку віджетів телефона.</string>
+    <string name="setup_weekly_why">Одне сповіщення в неділю о 19:00: скільки прожито за тиждень і який день був найкращим. Інших сповіщень не буде.</string>
+    <string name="grant">Надати</string>
+    <string name="install">Встановити</string>
+    <string name="add">Додати</string>
+    <string name="turn_on">Увімкнути</string>
+    <string name="not_now">Не зараз</string>
+
+    <!-- Settings (D76) -->
+    <string name="settings_title">Налаштування</string>
+    <string name="settings_sources">Джерела даних</string>
+    <string name="settings_on">Є</string>
+    <string name="settings_usage">Статистика використання</string>
+    <string name="settings_usage_ok">Звідси видно, коли ти в телефоні</string>
+    <string name="settings_health">Сон і тренування</string>
+    <string name="settings_health_ok">З Health Connect</string>
+    <string name="settings_health_no_sleep">Health Connect підключено, але записів сну там немає: сон оцінюється за телефоном</string>
+    <string name="settings_health_missing">Без доступу до Health Connect сон оцінюється за телефоном</string>
+    <string name="settings_health_install">Health Connect не встановлено: сон оцінюється за телефоном</string>
+    <string name="settings_health_unavailable">Health Connect недоступний на цьому телефоні: сон оцінюється за телефоном</string>
+    <string name="settings_notifications">Сповіщення</string>
+    <string name="settings_weekly_when">Щонеділі о 19:00</string>
+    <string name="settings_weekly_blocked">Сповіщення вимкнені в налаштуваннях Android</string>
+    <string name="settings_how_title">Як рахується</string>
+    <string-array name="settings_how">
+        <item>Доба триває з 04:00 до 04:00. Прожито без телефона — це доба мінус час у телефоні й сон.</item>
+        <item>Час у телефоні — коли екран увімкнений і розблокований. Глянути на заблокований екран — не рахується.</item>
+        <item>Голосовий дзвінок, музика чи подкаст із заблокованим екраном і тренування без екрана — це прожите. Відеодзвінки й тренування за відео — час у телефоні.</item>
+        <item>Сон береться з Health Connect, наприклад із годинника. Якщо його там немає, сон — найдовша нічна перерва без телефона, від 3 год.</item>
+        <item>Минулий день може уточнюватися ще 3 доби: годинник передає сон із запізненням.</item>
+        <item>Пунктир на тижні — скільки в середньому за день прожито минулого тижня (пн–нд). До наступного понеділка він не змінюється.</item>
+        <item>Пунктир у «Темпі дня» — звичний день: скільки в середньому прожито до цієї години за останні 7 днів. Щоранку о 04:00 він трохи зсувається: додається вчорашній день, найстаріший випадає.</item>
+    </string-array>
+    <string name="settings_privacy_title">Приватність</string>
+    <string-array name="settings_privacy">
+        <item>Усе рахується на телефоні. Застосунок не має доступу до інтернету й нічого нікуди не надсилає.</item>
+        <item>Зберігаються підсумки днів за категоріями, сон і тренування з Health Connect і журнал оновлень. Назви застосунків потрібні тільки під час підрахунку й не зберігаються.</item>
+        <item>Підсумки днів і налаштування входять у резервну копію Android і переїдуть на новий телефон. Сон, тренування й журнал оновлень у хмарну копію не потрапляють.</item>
+    </string-array>
+    <string name="report_title">Повідомити про проблему</string>
+    <string name="report_subtitle">Текстовий звіт для розробника: телефон, дозволи, час оновлень (з нього видно, коли вмикався екран). Без назв застосунків і твоїх чисел</string>
+    <string name="report_subject">%1$s: звіт про проблему</string>
+    <string name="settings_version">%1$s %2$s</string>
+    <!-- Sundial motto, Latin only: no official translation yet (D83). Not translatable. -->
+    <string name="motto" translatable="false">Horas non numero nisi serenas</string>
+
+
+    <plurals name="short_intervals">
+        <item quantity="one">%1$d короткий проміжок</item>
+        <item quantity="few">%1$d короткі проміжки</item>
+        <item quantity="many">%1$d коротких проміжків</item>
+        <item quantity="other">%1$d короткого проміжку</item>
+    </plurals>
+
+    <!-- Weekly notification (D10, D26) -->
+    <string name="weekly_channel">Підсумок тижня</string>
+    <string name="weekly_channel_description">Одне сповіщення в неділю ввечері</string>
+    <string name="weekly_title">Твій тиждень: %1$d год без телефона</string>
+    <string name="weekly_text">Найбільше — %1$s: %2$s</string>
+    <string-array name="weekdays_accusative">
+        <item>у понеділок</item>
+        <item>у вівторок</item>
+        <item>у середу</item>
+        <item>у четвер</item>
+        <item>у п’ятницю</item>
+        <item>у суботу</item>
+        <item>у неділю</item>
+    </string-array>
+
+    <!-- Widget -->
+    <string name="widget_label">Прожито сьогодні</string>
+    <string name="widget_empty">—</string>
+    <string name="widget_hint">Торкнись, щоб почати</string>
+    <string name="widget_caption">без телефона</string>
+    <string name="widget_today_name">Сьогодні</string>
+    <string name="widget_today_description">Скільки прожито без телефона</string>
+    <string name="widget_week_name">Тиждень</string>
+    <string name="widget_week_description">Сьогодні й інші дні тижня</string>
+    <string name="widget_pace_name">Темп дня</string>
+    <string name="widget_pace_description">Сьогодні поруч зі звичним днем за останні 7 днів</string>
+    <string name="widget_overview_name">Огляд</string>
+    <string name="widget_overview_description">Темп дня і тиждень разом</string>
+    <string name="widget_average">минулого тижня в середньому %1$s</string>
+    <string name="widget_usual">зазвичай %1$s</string>
+    <!-- Screen readers only -->
+    <string name="a11y_rules_show">показати правила доби</string>
+    <string name="a11y_rules_hide">сховати правила доби</string>
+    <string name="a11y_day_value">%1$s: %2$s без телефона</string>
+    <string name="a11y_day_no_data">%1$s: немає даних</string>
+    <string name="a11y_hour_chart">По годинах: прожито %1$s, сон %2$s, телефон %3$s</string>
+</resources>

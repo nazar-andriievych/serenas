@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- D38: app data goes to Android's own encrypted backup and device-to-device transfer.
+     D93: settings too (weekly notification, skipped first-run steps); widget state is not
+     backed up, the widgets themselves are not restored on a new phone. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="." />
+        <include domain="sharedpref" path="settings.xml" />
+        <!-- Health Connect copies and screen-on times stay out of the cloud: health data is
+             read again from Health Connect, the refresh log is only for problem reports. -->
+        <exclude domain="file" path="health.json" />
+        <exclude domain="file" path="runs.log" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="." />
+        <include domain="sharedpref" path="settings.xml" />
+    </device-transfer>
+</data-extraction-rules>

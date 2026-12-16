@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="file" path="." />
+    <include domain="sharedpref" path="settings.xml" />
+    <!-- Android 11 and older: same as cloud-backup in data_extraction_rules.xml. -->
+    <exclude domain="file" path="health.json" />
+    <exclude domain="file" path="runs.log" />
+</full-backup-content>

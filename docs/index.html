@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serenas — скільки дня прожито без телефона</title>
+<meta name="description" content="Serenas — застосунок для Android, який показує не скільки часу забрав телефон, а скільки дня прожито без нього. Без інтернету, реклами й аналітики.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5EFE4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12100D" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<style>
+  :root {
+    --bg: #F5EFE4;
+    --surface: #FBF7F0;
+    --line: #E4D9C8;
+    --ink: #2B2622;
+    --muted: #716458;
+    --accent: #53712F;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #E6EBD9;
+    --shadow: 0 1px 2px rgba(43, 38, 34, .06), 0 8px 24px rgba(43, 38, 34, .06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12100D;
+      --surface: #1F1B17;
+      --line: #342E28;
+      --ink: #F3ECDF;
+      --muted: #A89B8D;
+      --accent: #8FAE69;
+      --accent-ink: #12100D;
+      --accent-soft: #252B1D;
+      --shadow: none;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 22px; }
+  .narrow { max-width: 680px; }
+  h1, h2, h3 { line-height: 1.2; font-weight: 650; letter-spacing: -.01em; }
+  h2 { font-size: 1.55rem; margin: 0 0 .7em; }
+  h3 { font-size: 1.08rem; margin: 0 0 .35em; }
+  p { margin: 0 0 1em; }
+  .muted { color: var(--muted); }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+
+  /* Hero */
+  header.hero { padding: 72px 0 56px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .95rem; margin-bottom: 28px; }
+  .mark {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line); display: grid; place-items: center;
+  }
+  .mark span { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); display: block; }
+  .hero h1 { font-size: clamp(2.3rem, 6vw, 3.4rem); margin: 0 0 .25em; }
+  .hero .promise { font-size: clamp(1.2rem, 2.6vw, 1.45rem); line-height: 1.45; margin: 0 0 .8em; max-width: 34ch; }
+  .hero .lead { color: var(--muted); max-width: 58ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 14px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+    padding: 12px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; font-size: 1rem;
+  }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-secondary { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); background: transparent; }
+  .btn-secondary:hover { box-shadow: inset 0 0 0 1.5px var(--muted); }
+  .small { font-size: .92rem; }
+
+  /* Screenshots */
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+  .shots.widgets { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
+  figure { margin: 0; }
+  .frame {
+    background: var(--surface); border-radius: 22px; box-shadow: var(--shadow), inset 0 0 0 1px var(--line);
+    overflow: hidden; display: block;
+  }
+  .phone .frame { aspect-ratio: 9 / 19.5; }
+  .widget .frame { aspect-ratio: 2 / 1; padding: 14px; }
+  .frame img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  figcaption { color: var(--muted); font-size: .9rem; margin-top: 10px; text-align: center; }
+
+  /* Lists of facts */
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border-radius: 16px; padding: 20px 22px; box-shadow: inset 0 0 0 1px var(--line); }
+  .card p:last-child { margin-bottom: 0; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: .05em; }
+  .dot-lived { background: var(--accent); }
+  .dot-sleep { background: #A9A095; }
+  .dot-phone { background: transparent; box-shadow: inset 0 0 0 2px var(--muted); }
+  ul.plain { margin: 0; padding: 0; list-style: none; }
+  ul.plain li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  ul.plain li:last-child { border-bottom: 0; }
+  ul.nots li::before { content: "—"; color: var(--muted); margin-right: .6em; }
+  dl.perms { margin: 0; }
+  dl.perms dt { font-weight: 600; margin-top: 16px; }
+  dl.perms dt:first-child { margin-top: 0; }
+  dl.perms dd { margin: 2px 0 0; color: var(--muted); }
+  .tag { display: inline-block; font-size: .78rem; font-weight: 600; padding: 1px 9px; border-radius: 999px; margin-left: 6px; vertical-align: .12em; background: var(--accent-soft); color: var(--ink); }
+  .note { background: var(--accent-soft); border-radius: 14px; padding: 16px 20px; margin-top: 22px; }
+  .note p:last-child { margin-bottom: 0; }
+
+  /* Steps */
+  ol.steps { counter-reset: step; list-style: none; margin: 0; padding: 0; }
+  ol.steps li { counter-increment: step; position: relative; padding: 0 0 22px 52px; }
+  ol.steps li::before {
+    content: counter(step); position: absolute; left: 0; top: -2px; width: 34px; height: 34px; border-radius: 50%;
+    display: grid; place-items: center; font-weight: 650; font-size: .95rem;
+    background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); color: var(--accent);
+  }
+  code { font: .92em ui-monospace, "Cascadia Mono", Consolas, "Roboto Mono", monospace; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); padding: 2px 7px; border-radius: 6px; word-break: break-all; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 56px; color: var(--muted); font-size: .93rem; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 10px; }
+  .motto { font-style: italic; }
+
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    header.hero { padding: 48px 0 40px; }
+    section { padding: 44px 0; }
+    .grid { grid-template-columns: 1fr; }
+    .shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+    .shots > li { scroll-snap-align: start; }
+    .shots.widgets { grid-template-columns: 1fr; grid-auto-flow: row; grid-auto-columns: auto; overflow: visible; }
+    .actions .btn { flex: 1 1 100%; }
+  }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand" aria-hidden="true"><span class="mark"><span></span></span>Застосунок для Android</div>
+    <h1>Serenas</h1>
+    <p class="promise">Скільки дня прожито без телефона.</p>
+    <p class="lead">Не скільки часу забрав телефон, а скільки лишилося на все інше: розмови, дорогу, музику, тренування, тишу. Визнання замість провини. Сон рахується окремо, а число з’являється одразу після встановлення: телефон уже пам’ятає останні дні.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#obtainium">Завантажити через Obtainium</a>
+      <a class="btn btn-secondary" href="https://github.com/nazar-andriievych/serenas/releases/latest">APK з GitHub</a>
+    </div>
+    <p class="small muted">Android 10 або новіший · безкоштовно · без інтернету, реклами й аналітики. <a href="#obtainium">Як встановити через Obtainium</a></p>
+  </div>
+</header>
+
+<section aria-labelledby="shots-title">
+  <div class="wrap">
+    <h2 id="shots-title">Як це виглядає</h2>
+    <ul class="shots">
+      <li><figure class="phone">
+        <span class="frame"><img src="img/home.png" alt="Головний екран: велике число «прожито без телефона» за сьогодні, під ним стовпчики днів тижня" loading="lazy" decoding="async"></span>
+        <figcaption>Сьогодні й цей тиждень</figcaption>
+      </figure></li>
+      <li><figure class="phone">
+        <span class="frame"><img src="img/day.png" alt="Екран дня: з чого складався день — дзвінки, аудіо, тренування, без екрана, окремо сон і час у телефоні" loading="lazy" decoding="async"></span>
+        <figcaption>З чого складався день</figcaption>
+      </figure></li>
+      <li><figure class="phone">
+        <span class="frame"><img src="img/home-dark.png" alt="Головний екран у темній темі" loading="lazy" decoding="async"></span>
+        <figcaption>Темна тема</figcaption>
+      </figure></li>
+    </ul>
+    <ul class="shots widgets">
+      <li><figure class="widget">
+        <span class="frame"><img src="img/widget-week.png" alt="Віджет «Тиждень»: сьогоднішнє число й стовпчики днів тижня, пунктиром — середнє минулого тижня" loading="lazy" decoding="async"></span>
+        <figcaption>Віджет «Тиждень»</figcaption>
+      </figure></li>
+      <li><figure class="widget">
+        <span class="frame"><img src="img/widget-pace.png" alt="Віджет «Темп дня»: скільки прожито сьогодні поруч зі звичним днем за останні 7 днів" loading="lazy" decoding="async"></span>
+        <figcaption>Віджет «Темп дня»</figcaption>
+      </figure></li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="counts-title">
+  <div class="wrap">
+    <h2 id="counts-title">Що рахується</h2>
+    <p class="muted narrow">Доба триває з 04:00 до 04:00. Прожито без телефона — це доба мінус час у телефоні й сон. Усе рахується саме, нічого не треба вносити вручну.</p>
+    <div class="grid">
+      <div class="card">
+        <h3><span class="dot dot-lived" aria-hidden="true"></span>Прожите</h3>
+        <ul class="plain">
+          <li><strong>Дзвінки.</strong> Голосова розмова — це прожите, навіть коли телефон біля вуха.</li>
+          <li><strong>Аудіо.</strong> Музика чи подкаст із заблокованим екраном.</li>
+          <li><strong>Тренування</strong> без екрана — з Health Connect, наприклад із годинника.</li>
+          <li><strong>Без екрана.</strong> Усе інше, коли телефон лежить. Вимкнений телефон — теж сюди.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot dot-sleep" aria-hidden="true"></span>Сон — окремо</h3>
+        <p>Сон показується окремим сірим рядком і в прожите не входить. Береться з Health Connect, а якщо його там немає — оцінюється як найдовша нічна перерва без телефона, від 3 годин.</p>
+        <h3 style="margin-top:1.2em"><span class="dot dot-phone" aria-hidden="true"></span>Час у телефоні</h3>
+        <p>Коли екран увімкнений і розблокований. Глянути на заблокований екран — не рахується. Відеодзвінки й тренування за відео — час у телефоні. Він не на першому плані, але його завжди можна відкрити.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="not-title">
+  <div class="wrap narrow">
+    <h2 id="not-title">Чого тут немає</h2>
+    <ul class="plain nots">
+      <li>Серій, які обриваються, бейджів і нагород.</li>
+      <li>Цілей і лімітів, яких треба досягати.</li>
+      <li>Друзів, рейтингів і порівнянь з іншими.</li>
+      <li>Нагадувань щодня. Є лише одне сповіщення на тиждень — у неділю о 19:00, підсумок тижня. Його можна вимкнути.</li>
+      <li>Блокування застосунків. Serenas нічого не забороняє, він лише показує.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="privacy-title">
+  <div class="wrap">
+    <h2 id="privacy-title">Дозволи й приватність</h2>
+    <div class="grid">
+      <div class="card">
+        <dl class="perms">
+          <dt>Доступ до статистики використання <span class="tag">потрібен</span></dt>
+          <dd>Щоб бачити, коли екран увімкнений і розблокований. Назви застосунків потрібні лише під час підрахунку й не зберігаються.</dd>
+          <dt>Health Connect: сон і тренування <span class="tag">за бажанням</span></dt>
+          <dd>Лише читання. Щоб показати сон із годинника окремим рядком і підписати тренування. Читання у фоні — щоб оновлювався віджет.</dd>
+          <dt>Сповіщення <span class="tag">за бажанням</span></dt>
+          <dd>Для одного недільного підсумку.</dd>
+          <dt>Запуск після перезавантаження</dt>
+          <dd>Щоб знову поставити недільне сповіщення й оновлювати віджети.</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>Нічого не покидає телефон</h3>
+        <p>У застосунку <strong>немає дозволу на інтернет</strong> — це видно в списку дозволів. Усе рахується на телефоні, немає реклами, аналітики, акаунтів і трекерів. Розробник не отримує ваших даних.</p>
+        <p>Дані входять у звичайну резервну копію Android, якою керуєте ви. Звіт про проблему надсилаєте лише ви самі й бачите його перед надсиланням.</p>
+        <p><a href="privacy.html">Політика конфіденційності</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="obtainium" aria-labelledby="install-title">
+  <div class="wrap narrow">
+    <h2 id="install-title">Встановлення через Obtainium</h2>
+    <p class="muted">Serenas не ходить в інтернет, тож сам не дізнається про нову версію. <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> — відкритий застосунок, який стежить за релізами на GitHub і пропонує оновлення. Налаштувати його треба один раз.</p>
+    <ol class="steps">
+      <li><strong>Встановіть Obtainium</strong> з його <a href="https://github.com/ImranR98/Obtainium/releases/latest">сторінки релізів на GitHub</a>: завантажте APK і відкрийте його. Android попросить дозволити встановлення з браузера.</li>
+      <li><strong>Відкрийте Obtainium і натисніть «Add App»</strong> (додати застосунок).</li>
+      <li><strong>Вставте адресу репозиторію</strong> і натисніть «Add»:<br><code>https://github.com/nazar-andriievych/serenas</code></li>
+      <li><strong>Натисніть «Install».</strong> Obtainium завантажить і встановить Serenas.</li>
+      <li><strong>Готово.</strong> Нові версії Obtainium знайде сам і запропонує оновити.</li>
+    </ol>
+    <p class="small muted">Якщо Obtainium уже встановлено, можна <a href="obtainium://add/https://github.com/nazar-andriievych/serenas">додати Serenas одним натисканням</a>.</p>
+    <div class="note">
+      <p><strong>Без Obtainium.</strong> Завантажте APK з <a href="https://github.com/nazar-andriievych/serenas/releases/latest">останнього релізу на GitHub</a> і відкрийте його на телефоні. Оновлювати тоді доведеться так само вручну.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="req-title">
+  <div class="wrap narrow">
+    <h2 id="req-title">Вимоги</h2>
+    <ul class="plain">
+      <li>Android 10 або новіший.</li>
+      <li>Для сну з годинника — Health Connect. На Android 14 і новіших він уже вбудований, на старіших його можна встановити з Google Play. Без нього сон оцінюється за телефоном.</li>
+      <li>Інтерфейс — українською.</li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="play-title">
+  <div class="wrap narrow">
+    <h2 id="play-title">Чому не в Google Play</h2>
+    <p>Поки що це рання версія, зроблена передусім для власного користування. Для Google Play потрібні акаунт розробника, закрите тестування й окреме погодження доступу до статистики використання та Health Connect. Можливо, згодом. Поки що — GitHub і Obtainium: так кожен може бачити, з чого зібрано застосунок.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Посилання">
+      <a href="https://github.com/nazar-andriievych/serenas">Вихідний код на GitHub</a>
+      <a href="https://github.com/nazar-andriievych/serenas/issues">Повідомити про проблему</a>
+      <a href="privacy.html">Політика конфіденційності</a>
+    </nav>
+    <p>© 2026 Nazar Andriievych. Застосунок безкоштовний; код відкритий для перегляду, усі права захищено. <span class="motto" lang="la">Horas non numero nisi serenas.</span></p>
+  </div>
+</footer>
+
+</body>
+</html>

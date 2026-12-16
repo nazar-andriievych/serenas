@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Started from adb by update-widget-previews.sh; exists only in debug builds. -->
+        <activity
+            android:name=".widget.ExportPreviewsActivity"
+            android:exported="true" />
+    </application>
+</manifest>
