@@ -43,6 +43,15 @@ $apksigner = Get-ChildItem $sdk -Directory | Sort-Object Name | Select-Object -L
     ForEach-Object { Join-Path $_.FullName 'apksigner.bat' }
 & $apksigner verify --print-certs $apk.FullName | Select-String 'DN|SHA-256'
 Write-Host "Signed APK: $($apk.FullName)"
+
+# D102: R8 renames the code; this release's mapping turns its stack traces back into
+# readable ones. Kept next to the private repository, never published.
+$meta = Get-Content (Join-Path $PSScriptRoot 'app\build\outputs\apk\release\output-metadata.json') -Raw | ConvertFrom-Json
+$version = $meta.elements[0].versionName
+$mappingDir = Join-Path $PSScriptRoot '..\mappings'
+New-Item -ItemType Directory -Force $mappingDir | Out-Null
+Copy-Item (Join-Path $PSScriptRoot 'app\build\outputs\mapping\release\mapping.txt') (Join-Path $mappingDir "$version.txt")
+Write-Host "R8 mapping: mappings\$version.txt (commit it)"
 if ($Migration) {
     $migrationApk = Get-ChildItem (Join-Path $PSScriptRoot 'app\build\outputs\apk\migration\*.apk') | Select-Object -First 1
     Write-Host "Migration APK (do not publish): $($migrationApk.FullName)"

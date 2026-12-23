@@ -22,6 +22,11 @@ android {
     buildTypes {
         getByName("release") {
             signingConfig = signingConfigs.findByName("release")
+            // D102: R8 drops the unused parts of the libraries (most of the 26 MB APK) and
+            // unused resources. Keep each release's mapping.txt to read its stack traces.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         // D99: development builds live next to the author's everyday release install
         // instead of replacing it (a different key could not update it anyway).
@@ -29,11 +34,22 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-dev"
         }
+        // D102: the release build as R8 shapes it, but as "Serenas (dev)" with the debug key,
+        // so it can be checked on the phone without the release key.
+        create("r8test") {
+            initWith(getByName("release"))
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-r8"
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+        }
         // D99, one-off: the release key but debuggable, so the author's data can be put
         // into the release package with run-as. Never published: release.ps1 -Migration.
         create("migration") {
             initWith(getByName("release"))
             isDebuggable = true
+            isMinifyEnabled = false
+            isShrinkResources = false
             signingConfig = signingConfigs.findByName("release")
         }
     }
@@ -45,8 +61,8 @@ android {
         applicationId = "app.serenas"
         minSdk = 29  // D34
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.1.1"
+        versionCode = 3
+        versionName = "0.1.2"
     }
 
     buildFeatures { compose = true }
