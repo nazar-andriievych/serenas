@@ -143,6 +143,7 @@ class MarketingScreenshots {
     private object NoActions : Actions {
         override fun refresh() {}
         override fun openUsageAccess() {}
+        override fun openAppDetails() {}
         override fun requestHealth() {}
         override fun openHealthPermissions() {}
         override fun installHealth() {}

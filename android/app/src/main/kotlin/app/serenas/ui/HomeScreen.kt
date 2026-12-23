@@ -100,7 +100,7 @@ fun HomeScreen(ui: UiState, actions: Actions) {
             )
             if (snapshot == null && ui.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
         }
-        if (!ui.usageAccess) item { WelcomeCard(actions::openUsageAccess) }
+        if (!ui.usageAccess) item { WelcomeCard(actions::openUsageAccess, actions::openAppDetails) }
         if (snapshot != null && today != null && selected != null && day != null) {
             item { DateStrip(byDate.keys.sorted(), selected, today.date, select) }
             item { DayCard(day, byDate, today.date, select) }
@@ -116,7 +116,10 @@ fun HomeScreen(ui: UiState, actions: Actions) {
  * is needed for the number; the history Android already keeps makes it appear at once (D19).
  */
 @Composable
-private fun WelcomeCard(onGrant: () -> Unit) {
+private fun WelcomeCard(onGrant: () -> Unit, onAppDetails: () -> Unit) {
+    // Android 13+ greys out the switch for apps installed from an APK ("restricted settings")
+    // until it is allowed in the app's own page. The hint shows once the user has tried.
+    var tried by rememberSaveable { mutableStateOf(false) }
     SectionCard(null) {
         Text(stringResource(R.string.welcome_title), style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(8.dp))
@@ -126,7 +129,12 @@ private fun WelcomeCard(onGrant: () -> Unit) {
         Spacer(Modifier.height(4.dp))
         Text(stringResource(R.string.welcome_access_why), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(16.dp))
-        Button(onClick = onGrant) { Text(stringResource(R.string.welcome_grant)) }
+        Button(onClick = { tried = true; onGrant() }) { Text(stringResource(R.string.welcome_grant)) }
+        if (tried) {
+            Spacer(Modifier.height(16.dp))
+            Text(stringResource(R.string.welcome_restricted), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            TextButton(onClick = onAppDetails) { Text(stringResource(R.string.welcome_restricted_open)) }
+        }
     }
 }
 

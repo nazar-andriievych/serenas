@@ -6,6 +6,18 @@
 <title>Serenas — скільки дня прожито без телефона</title>
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <meta name="description" content="Serenas — застосунок для Android, який показує не скільки часу забрав телефон, а скільки дня прожито без нього. Без інтернету, реклами й аналітики.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Serenas">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:url" content="https://nazar-andriievych.github.io/serenas/">
+<meta property="og:title" content="Serenas — скільки дня прожито без телефона">
+<meta property="og:description" content="Застосунок для Android, який показує не скільки часу забрав телефон, а скільки дня прожито без нього. Безкоштовно, без інтернету, реклами й аналітики.">
+<meta property="og:image" content="https://nazar-andriievych.github.io/serenas/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Serenas: скільки дня прожито без телефона. Поруч головний екран застосунку">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nazar-andriievych.github.io/serenas/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F5EFE4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12100D" media="(prefers-color-scheme: dark)">
@@ -152,10 +164,10 @@
     <p class="promise">Скільки дня прожито без телефона.</p>
     <p class="lead">Не скільки часу забрав телефон, а скільки лишилося на все інше: розмови, дорогу, музику, тренування, тишу. Визнання замість провини. Сон рахується окремо, а число з’являється одразу після встановлення: телефон уже пам’ятає останні дні.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="#obtainium">Завантажити через Obtainium</a>
-      <a class="btn btn-secondary" href="https://github.com/nazar-andriievych/serenas/releases/latest">APK з GitHub</a>
+      <a class="btn btn-primary" href="https://github.com/nazar-andriievych/serenas/releases/latest/download/serenas.apk">Завантажити APK</a>
+      <a class="btn btn-secondary" href="#install">Як встановити</a>
     </div>
-    <p class="small muted">Android 10 або новіший · безкоштовно · без інтернету, реклами й аналітики. <a href="#obtainium">Як встановити через Obtainium</a></p>
+    <p class="small muted">Android 10 або новіший · безкоштовно · без інтернету, реклами й аналітики. Після встановлення Android може не дати одразу ввімкнути доступ — <a href="#install">ось що робити</a>.</p>
   </div>
 </header>
 
@@ -252,21 +264,32 @@
   </div>
 </section>
 
-<section id="obtainium" aria-labelledby="install-title">
+<section id="install" aria-labelledby="install-title">
   <div class="wrap narrow">
-    <h2 id="install-title">Встановлення через Obtainium</h2>
-    <p class="muted">Serenas не ходить в інтернет, тож сам не дізнається про нову версію. <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> — відкритий застосунок, який стежить за релізами на GitHub і пропонує оновлення. Налаштувати його треба один раз.</p>
+    <h2 id="install-title">Встановлення</h2>
+    <p class="muted">Застосунку поки немає в Google Play, тож він ставиться з APK-файлу. Це кілька хвилин.</p>
     <ol class="steps">
-      <li><strong>Встановіть Obtainium</strong> з його <a href="https://github.com/ImranR98/Obtainium/releases/latest">сторінки релізів на GitHub</a>: завантажте APK і відкрийте його. Android попросить дозволити встановлення з браузера.</li>
+      <li><strong>Завантажте <a href="https://github.com/nazar-andriievych/serenas/releases/latest/download/serenas.apk">APK</a></strong> на телефоні й відкрийте його. Android попросить дозволити встановлення з браузера чи файлового менеджера — дозвольте.</li>
+      <li><strong>Відкрийте Serenas і натисніть «Надати доступ».</strong> Відкриється «Доступ до даних про використання»: увімкніть перемикач навпроти Serenas.</li>
+      <li><strong>Якщо перемикач сірий і пише «Керується налаштуваннями з обмеженнями»</strong>, так Android поводиться із застосунками, встановленими не з магазину. Відкрийте <em>Налаштування → Програми → Serenas</em>, натисніть <strong>⋮</strong> у правому верхньому куті й виберіть <strong>«Дозволити обмежені налаштування»</strong>, підтвердьте PIN-кодом чи відбитком. Тоді поверніться й увімкніть перемикач.</li>
+    </ol>
+    <div class="note">
+      <p><strong>Пункту «Дозволити обмежені налаштування» немає?</strong> Спершу ще раз спробуйте увімкнути перемикач: Android часто показує цей пункт лише після першої невдалої спроби. Якщо його все одно немає, перевірте, чи не ввімкнено «Розширений захист» (Advanced Protection) у налаштуваннях безпеки: він може забороняти такі дозволи застосункам не з магазину.</p>
+    </div>
+  </div>
+</section>
+
+<section id="obtainium" aria-labelledby="obtainium-title">
+  <div class="wrap narrow">
+    <h2 id="obtainium-title">Оновлення через Obtainium</h2>
+    <p class="muted">Serenas не ходить в інтернет, тож сам не дізнається про нову версію: APK доведеться завантажувати заново вручну. Щоб оновлення приходили самі, є <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> — відкритий застосунок, який стежить за релізами на GitHub. Налаштувати його треба один раз.</p>
+    <ol class="steps">
+      <li><strong>Встановіть Obtainium</strong> з його <a href="https://github.com/ImranR98/Obtainium/releases/latest">сторінки релізів на GitHub</a>: завантажте APK і відкрийте його.</li>
       <li><strong>Відкрийте Obtainium і натисніть «Add App»</strong> (додати застосунок).</li>
       <li><strong>Вставте адресу репозиторію</strong> і натисніть «Add»:<br><code>https://github.com/nazar-andriievych/serenas</code></li>
-      <li><strong>Натисніть «Install».</strong> Obtainium завантажить і встановить Serenas.</li>
-      <li><strong>Готово.</strong> Нові версії Obtainium знайде сам і запропонує оновити.</li>
+      <li><strong>Натисніть «Install».</strong> Далі нові версії Obtainium знайде сам і запропонує оновити.</li>
     </ol>
     <p class="small muted">Якщо Obtainium уже встановлено, можна <a href="obtainium://add/https://github.com/nazar-andriievych/serenas">додати Serenas одним натисканням</a>.</p>
-    <div class="note">
-      <p><strong>Без Obtainium.</strong> Завантажте APK з <a href="https://github.com/nazar-andriievych/serenas/releases/latest">останнього релізу на GitHub</a> і відкрийте його на телефоні. Оновлювати тоді доведеться так само вручну.</p>
-    </div>
   </div>
 </section>
 

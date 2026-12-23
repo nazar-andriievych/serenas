@@ -62,6 +62,7 @@ object Step {
 interface Actions {
     fun refresh()
     fun openUsageAccess()
+    fun openAppDetails()
     fun requestHealth()
     fun openHealthPermissions()
     fun installHealth()
@@ -136,6 +137,11 @@ class MainActivity : ComponentActivity(), Actions {
         // With the package the system opens this app's switch directly (Android 10+).
         val direct = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS, Uri.fromParts("package", packageName, null))
         if (!tryStart(direct)) startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+    }
+
+    /** The app's own page, where the ⋮ menu holds "Allow restricted settings" (Android 13+). */
+    override fun openAppDetails() {
+        tryStart(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
     }
 
     override fun requestHealth() {
